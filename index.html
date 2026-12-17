@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VXT-System_Optimizer_v0.1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Initial Animated Splash Screen -->
+    <div id="splash-screen">
+        <div class="hacker-text">LOADING...!!()</div>
+        <div class="repair-grid"></div>
+    </div>
+
+    <!-- Main UI Container (Initially Hidden) -->
+    <div class="container main-ui" style="display:none;">
+        <header>
+            <h1 class="glitch-text">VXT<span>OPTMISER</span></h1>
+            <div class="connection-status">
+                <span id="stat-indicator"></span>
+                <span id="emulator-id">developer:vxtsensi🛡️</span>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Performance Indicators with Animated Gauges -->
+            <div class="stat-card">
+                <h3>RAM CORE</h3>
+                <div class="gauge animated-gauge ram-critical"><div id="ram-fill" class="fill"></div></div>
+                <p id="ram-text">--%</p>
+            </div>
+            <div class="stat-card">
+                <h3>GPU CORE</h3>
+                <div class="gauge animated-gauge"><div id="gpu-fill" class="fill"></div></div>
+                <p id="gpu-text">--%</p>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <select id="pc-spec">
+                <option value="20000">SPEC_LEVEL: LOW (20s)</option>
+                <option value="10000">SPEC_LEVEL: MID (10s)</option>
+                <option value="5000">SPEC_LEVEL: HIGH (5s)</option>
+            </select>
+            
+            <div class="progress-container">
+                <div id="progress-bar">0%</div>
+                <div class="progress-scanline"></div>
+            </div>
+
+            <div class="button-group">
+                <button id="start-btn" onclick="startOptimize()" class="pulsing">ENGAGE_PROTOCOL</button>
+                <button id="stop-btn" onclick="stopOptimize()" disabled>ABORT</button>
+            </div>
+        </div>
+
+        <div class="console" id="log-output">
+            > [READY] Input Command_
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
