@@ -3,62 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VXT-System_Optimizer_v0.1</title>
+    <meta name="theme-color" content="#09090b">
+    <title>VXT Optimiser</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Initial Animated Splash Screen -->
-    <div id="splash-screen">
-        <div class="hacker-text">LOADING...!!()</div>
-        <div class="repair-grid"></div>
+    <div id="splash-screen" aria-label="Loading VXT Optimiser">
+        <div class="boot-mark"><span>VXT</span></div>
+        <div class="boot-title">SYSTEM OPTIMISER</div>
+        <div class="boot-progress"><span></span></div>
+        <div class="boot-status" id="boot-status">INITIALISING CORE</div>
     </div>
 
-    <!-- Main UI Container (Initially Hidden) -->
-    <div class="container main-ui" style="display:none;">
-        <header>
-            <h1 class="glitch-text">VXT<span>OPTMISER</span></h1>
-            <div class="connection-status">
-                <span id="stat-indicator"></span>
-                <span id="emulator-id">developer:vxtsensi🛡️</span>
-            </div>
-        </header>
+    <div class="app-shell main-ui" id="app" hidden>
+        <aside class="sidebar">
+            <button class="brand" aria-label="VXT Optimiser home">
+                <span class="brand-mark">V</span>
+                <span><strong>VXT</strong><small>OPTIMISER</small></span>
+            </button>
 
-        <div class="dashboard">
-            <!-- Performance Indicators with Animated Gauges -->
-            <div class="stat-card">
-                <h3>RAM CORE</h3>
-                <div class="gauge animated-gauge ram-critical"><div id="ram-fill" class="fill"></div></div>
-                <p id="ram-text">--%</p>
-            </div>
-            <div class="stat-card">
-                <h3>GPU CORE</h3>
-                <div class="gauge animated-gauge"><div id="gpu-fill" class="fill"></div></div>
-                <p id="gpu-text">--%</p>
-            </div>
-        </div>
+            <nav class="nav-list" aria-label="Primary navigation">
+                <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span><span>Overview</span></button>
+                <button class="nav-item" data-view="performance"><span class="nav-icon">⌁</span><span>Performance</span></button>
+                <button class="nav-item" data-view="diagnostics"><span class="nav-icon">⌕</span><span>Diagnostics</span></button>
+                <button class="nav-item" data-view="history"><span class="nav-icon">◷</span><span>History</span></button>
+            </nav>
 
-        <div class="control-panel">
-            <select id="pc-spec">
-                <option value="20000">SPEC_LEVEL: LOW (20s)</option>
-                <option value="10000">SPEC_LEVEL: MID (10s)</option>
-                <option value="5000">SPEC_LEVEL: HIGH (5s)</option>
-            </select>
-            
-            <div class="progress-container">
-                <div id="progress-bar">0%</div>
-                <div class="progress-scanline"></div>
+            <div class="sidebar-footer">
+                <div class="system-status"><span class="status-dot"></span><div><small>SYSTEM STATUS</small><strong id="system-status">OPTIMAL</strong></div></div>
+                <button class="icon-button" id="settings-btn" title="Settings">⚙</button>
             </div>
+        </aside>
 
-            <div class="button-group">
-                <button id="start-btn" onclick="startOptimize()" class="pulsing">ENGAGE_PROTOCOL</button>
-                <button id="stop-btn" onclick="stopOptimize()" disabled>ABORT</button>
-            </div>
-        </div>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">CONTROL CENTRE / <span id="view-label">OVERVIEW</span></p>
+                    <h1 id="page-title">System Overview</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button class="icon-button" id="notifications-btn" title="Notifications">♢<span class="notification-dot"></span></button>
+                    <button class="profile-button" title="Profile"><span>VXT</span><span class="profile-copy"><strong>Local System</strong><small>Protected</small></span></button>
+                </div>
+            </header>
 
-        <div class="console" id="log-output">
-            > [READY] Input Command_
-        </div>
+            <section class="view active" id="overview-view">
+                <div class="health-banner">
+                    <div class="health-ring" id="health-ring"><div><strong id="health-score">92</strong><small>HEALTH</small></div></div>
+                    <div class="health-copy">
+                        <small>LIVE SYSTEM ANALYSIS</small>
+                        <h2>Your system is running smoothly.</h2>
+                        <p><span id="issue-count">2 issues</span> detected. Run the optimiser to improve performance and free resources.</p>
+                    </div>
+                    <button class="primary-button" id="start-btn"><span class="play-icon">▶</span> Optimise Now</button>
+                </div>
+
+                <div class="section-heading">
+                    <div><p class="eyebrow">REAL-TIME TELEMETRY</p><h2>Core performance</h2></div>
+                    <div class="sync-label"><span class="status-dot"></span> Last sync <span id="last-sync">just now</span></div>
+                </div>
+
+                <div class="metric-grid">
+                    <article class="metric-card">
+                        <div class="metric-head"><span class="metric-icon cpu">⌁</span><div><small>PROCESSOR</small><strong>CPU Usage</strong></div><span class="trend">LIVE</span></div>
+                        <div class="metric-value"><strong id="cpu-text">24%</strong><span id="cpu-detail">Multi-core</span></div>
+                        <div class="spark-bars" id="cpu-bars" aria-label="CPU usage history"></div>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-head"><span class="metric-icon ram">▦</span><div><small>MEMORY</small><strong>RAM Usage</strong></div><span class="trend good">GOOD</span></div>
+                        <div class="metric-value"><strong id="ram-text">61%</strong><span id="ram-detail">Browser estimate</span></div>
+                        <div class="progress-track"><span id="ram-fill"></span></div>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-head"><span class="metric-icon gpu">◇</span><div><small>GRAPHICS</small><strong>GPU Usage</strong></div><span class="trend">LIVE</span></div>
+                        <div class="metric-value"><strong id="gpu-text">38%</strong><span id="gpu-detail">Rendering load</span></div>
+                        <div class="progress-track"><span id="gpu-fill"></span></div>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-head"><span class="metric-icon storage">▰</span><div><small>STORAGE</small><strong>Disk Space</strong></div><span class="trend warn">CHECK</span></div>
+                        <div class="metric-value"><strong id="storage-text">72%</strong><span id="storage-detail">Estimated use</span></div>
+                        <div class="progress-track"><span id="storage-fill" class="warning"></span></div>
+                    </article>
+                </div>
+
+                <div class="details-grid">
+                    <article class="panel">
+                        <div class="panel-head"><div><p class="eyebrow">OPTIMISATION</p><h2>Recommended actions</h2></div><button class="text-button" id="select-all-btn">Select all</button></div>
+                        <div class="action-list">
+                            <label class="action-row"><input type="checkbox" class="action-check" checked><span class="custom-check"></span><span class="action-symbol red">▰</span><span class="action-copy"><strong>Clear temporary files</strong><small>Remove cached application and browser files</small></span><span class="action-size">1.8 GB</span></label>
+                            <label class="action-row"><input type="checkbox" class="action-check" checked><span class="custom-check"></span><span class="action-symbol amber">⌁</span><span class="action-copy"><strong>Manage startup processes</strong><small>Improve boot time and resource availability</small></span><span class="action-size">3 items</span></label>
+                            <label class="action-row"><input type="checkbox" class="action-check"><span class="custom-check"></span><span class="action-symbol blue">◇</span><span class="action-copy"><strong>Refresh graphics pipeline</strong><small>Reset rendering resources and visual caches</small></span><span class="action-size">Recommended</span></label>
+                        </div>
+                    </article>
+
+                    <article class="panel activity-panel">
+                        <div class="panel-head"><div><p class="eyebrow">ACTIVITY LOG</p><h2>System activity</h2></div><button class="text-button" id="clear-log-btn">Clear</button></div>
+                        <div class="console" id="log-output" role="log"><div><time>READY</time><span>System monitor initialised</span></div></div>
+                        <div class="progress-console" id="progress-console">
+                            <div class="progress-copy"><span id="progress-label">Ready to optimise</span><strong id="progress-percent">0%</strong></div>
+                            <div class="progress-track large"><span id="progress-fill"></span></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" id="performance-view">
+                <div class="section-heading"><div><p class="eyebrow">RESOURCE MONITOR</p><h2>Performance details</h2></div></div>
+                <div class="performance-grid">
+                    <article class="panel chart-panel"><div class="panel-head"><div><small>CPU LOAD</small><h2 id="cpu-large">24%</h2></div></div><div class="chart" id="cpu-chart"></div></article>
+                    <article class="panel chart-panel"><div class="panel-head"><div><small>MEMORY LOAD</small><h2 id="memory-large">61%</h2></div></div><div class="chart memory-chart" id="memory-chart"></div></article>
+                    <article class="panel detail-panel"><h3>System information</h3><dl><div><dt>Platform</dt><dd id="platform-detail">Detecting...</dd></div><div><dt>Cores</dt><dd id="cores-detail">Detecting...</dd></div><div><dt>Memory</dt><dd id="memory-detail">Browser estimate</dd></div><div><dt>Connection</dt><dd id="connection-detail">Detecting...</dd></div></dl></article>
+                </div>
+            </section>
+
+            <section class="view" id="diagnostics-view">
+                <div class="section-heading"><div><p class="eyebrow">SYSTEM CHECK</p><h2>Diagnostics</h2></div><button class="secondary-button" id="run-diagnostics-btn">Run diagnostics</button></div>
+                <div class="diagnostic-list">
+                    <article class="diagnostic-row"><span class="diag-icon">✓</span><div><strong>Browser performance</strong><small>JavaScript execution and rendering</small></div><span class="diag-status good" id="diag-browser">Passed</span></article>
+                    <article class="diagnostic-row"><span class="diag-icon">✓</span><div><strong>Memory availability</strong><small>Available browser memory</small></div><span class="diag-status good" id="diag-memory">Normal</span></article>
+                    <article class="diagnostic-row"><span class="diag-icon">!</span><div><strong>Temporary storage</strong><small>Cached and disposable resources</small></div><span class="diag-status warn">Review</span></article>
+                    <article class="diagnostic-row"><span class="diag-icon">✓</span><div><strong>Network connection</strong><small>Internet and local connectivity</small></div><span class="diag-status good" id="diag-network">Connected</span></article>
+                </div>
+            </section>
+
+            <section class="view" id="history-view">
+                <div class="section-heading"><div><p class="eyebrow">OPTIMISATION RECORD</p><h2>History</h2></div><button class="secondary-button" id="export-btn">Export report</button></div>
+                <div class="history-list" id="history-list"><div class="empty-history"><span>◷</span><h3>No optimisation runs yet</h3><p>Completed runs will appear here.</p></div></div>
+            </section>
+        </main>
     </div>
+
+    <div class="toast" id="toast" role="status"></div>
     <script src="script.js"></script>
 </body>
 </html>
